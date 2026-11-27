@@ -311,18 +311,6 @@ Chromatic tuner in the browser, built for analog synths — mic → autocorrelat
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
-
-**[La Soupape](https://yrbane.github.io/LaSoupape/)** 🔧☕
-The website of a French non-profit community garage and Repair Café near Clermont-Ferrand: upcoming dates, a folder-based photo gallery with a full-screen lightbox, and three random polaroids on every visit. Behind it, a small **object-oriented PHP 8 admin** (strict TDD, PHPStan level 8, no framework) manages multi-photo events, the gallery (auto-synced with the photos folder) and a member directory imported from **vCards**; every change regenerates JSON files that the static front reads — the public site needs **no PHP at all** and ships to GitHub Pages through Actions. **[Live site](https://yrbane.github.io/LaSoupape/)**
-
-[<img src="https://yrbane.github.io/shots/lasoupape.webp" alt="La Soupape — the home page: dandelion logo, the tagline « Un atelier où l'on répare ensemble » and three random polaroids" width="100%">](https://yrbane.github.io/LaSoupape/)
-
-`php` `javascript` `static-site` `tdd` `github-pages`
-
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 **[LacheMoiLaGrappe](https://github.com/yrbane/LacheMoiLaGrappe)** 🛡️
