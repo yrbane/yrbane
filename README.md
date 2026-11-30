@@ -314,7 +314,7 @@ Chromatic tuner in the browser, built for analog synths — mic → autocorrelat
 <td width="50%" valign="top">
 
 **[LacheMoiLaGrappe](https://github.com/yrbane/LacheMoiLaGrappe)** 🛡️
-Anti-telemarketer shield for Android — smart call filtering, open source, free, zero tracking. **[Project page](https://yrbane.github.io/LacheMoiLaGrappe/)**
+Anti-telemarketer shield for Android — smart call filtering, now bouncing calls from abroad too 🌍 (contacts excepted), open source, free, zero tracking. **[Project page](https://yrbane.github.io/LacheMoiLaGrappe/)** · **[v1.3.0](https://github.com/yrbane/LacheMoiLaGrappe/releases/tag/v1.3.0)**
 
 [<img src="https://yrbane.github.io/shots/lachemoilagrappe.webp" alt="LacheMoiLaGrappe screenshot" width="100%">](https://yrbane.github.io/LacheMoiLaGrappe/)
 
