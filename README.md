@@ -282,7 +282,7 @@ EXIF photo sorter, BLAKE3 dedup, web gallery, tags, REST server.
 <td width="50%" valign="top">
 
 **[lunar-aurora](https://github.com/yrbane/lunar-aurora)**
-Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.3.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.3.0)).
+Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.6.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.6.0)).
 
 [<img src="https://yrbane.github.io/shots/lunar-aurora.webp" alt="lunar-aurora screenshot" width="100%">](https://yrbane.github.io/lunar-aurora/)
 
