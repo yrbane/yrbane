@@ -230,9 +230,9 @@ Ancient Symbols for Modern Web Magic — runic template engine in Rust. Most sta
 <td width="50%" valign="top">
 
 **[torall](https://github.com/yrbane/torall)** 🧅
-One click in the GNOME top bar and **all** your machine's traffic goes through Tor. Transparent **nftables** routing, fail-closed by design — DNS, UDP and IPv6 can't leak — and a status icon that turns green… or red when Tor dies. GNOME 45 → 51 · **[v1.0.1](https://github.com/yrbane/torall/releases/tag/v1.0.1)**
+One click in the GNOME top bar and **all** your machine's traffic goes through Tor. Transparent **nftables** routing, fail-closed by design — DNS, UDP and IPv6 can't leak. New in 1.1: a local dashboard that **maps the route your data takes** 🗺️, lets you pick exit countries by clicking the map, switch IP in one click, and explains every setting. GNOME 45 → 51 · **[v1.1.0](https://github.com/yrbane/torall/releases/tag/v1.1.0)**
 
-[<img src="https://yrbane.github.io/shots/torall.webp" alt="torall screenshot — routing on, and Tor down with traffic blocked" width="100%">](https://github.com/yrbane/torall)
+[<img src="https://yrbane.github.io/shots/torall.webp" alt="torall dashboard — world map with the three relays of the current Tor circuit" width="100%">](https://github.com/yrbane/torall)
 
 `gnome-shell` `tor` `nftables` `privacy`
 
