@@ -282,7 +282,7 @@ EXIF photo sorter, BLAKE3 dedup, web gallery, tags, REST server.
 <td width="50%" valign="top">
 
 **[lunar-aurora](https://github.com/yrbane/lunar-aurora)**
-Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.6.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.6.0)).
+Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.7.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.7.0)).
 
 [<img src="https://yrbane.github.io/shots/lunar-aurora.webp" alt="lunar-aurora screenshot" width="100%">](https://yrbane.github.io/lunar-aurora/)
 
@@ -332,6 +332,20 @@ Generative 3D wireframe animation — 7 polyhedra, 8 palettes, random mode, URL 
 
 `javascript` `3d` `generative` `wireframe`
 
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**[boilerplate](https://github.com/yrbane/boilerplate)** 🧱
+Static site starter that ticks the boxes — flash-free light/dark theme, legal pages, offline page, strict CSP, weight budgets and AA contrast measured on every build. No third-party tool, no tracker, built with [lunar-aurora](https://github.com/yrbane/lunar-aurora) ([v0.6.0](https://github.com/yrbane/boilerplate/releases/tag/v0.6.0)).
+
+[<img src="https://yrbane.github.io/shots/boilerplate.webp" alt="boilerplate screenshot" width="100%">](https://github.com/yrbane/boilerplate)
+
+`html` `css` `accessibility` `privacy` `zero-dependency`
+
+</td>
+<td width="50%" valign="top">
 </td>
 </tr>
 </table>
