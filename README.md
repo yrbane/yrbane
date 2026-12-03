@@ -229,10 +229,12 @@ Ancient Symbols for Modern Web Magic — runic template engine in Rust. Most sta
 <tr>
 <td width="50%" valign="top">
 
-**[torall](https://github.com/yrbane/torall)**
-GNOME Shell extension: route all traffic through Tor, with a colored status icon.
+**[torall](https://github.com/yrbane/torall)** 🧅
+One click in the GNOME top bar and **all** your machine's traffic goes through Tor. Transparent **nftables** routing, fail-closed by design — DNS, UDP and IPv6 can't leak — and a status icon that turns green… or red when Tor dies. GNOME 45 → 51 · **[v1.0.1](https://github.com/yrbane/torall/releases/tag/v1.0.1)**
 
-`gnome-shell` `tor` `privacy`
+[<img src="https://yrbane.github.io/shots/torall.webp" alt="torall screenshot — routing on, and Tor down with traffic blocked" width="100%">](https://github.com/yrbane/torall)
+
+`gnome-shell` `tor` `nftables` `privacy`
 
 </td>
 <td width="50%" valign="top">
