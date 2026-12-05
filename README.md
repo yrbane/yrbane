@@ -282,7 +282,7 @@ EXIF photo sorter, BLAKE3 dedup, web gallery, tags, REST server.
 <td width="50%" valign="top">
 
 **[lunar-aurora](https://github.com/yrbane/lunar-aurora)**
-Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.7.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.7.0)).
+Native-first CSS framework 🌘 — OKLCH colors, `light-dark()`, nesting, 30 themes with AA text contrast tested on each, embedded fonts. No Node, no third-party request, built by a dependency-free Rust tool 🦀 that also generates [its docs](https://yrbane.github.io/lunar-aurora/docs/) and checks every link ([v2.8.0](https://github.com/yrbane/lunar-aurora/releases/tag/v2.8.0)).
 
 [<img src="https://yrbane.github.io/shots/lunar-aurora.webp" alt="lunar-aurora screenshot" width="100%">](https://yrbane.github.io/lunar-aurora/)
 
@@ -338,7 +338,7 @@ Generative 3D wireframe animation — 7 polyhedra, 8 palettes, random mode, URL 
 <td width="50%" valign="top">
 
 **[boilerplate](https://github.com/yrbane/boilerplate)** 🧱
-Static site starter that ticks the boxes — flash-free light/dark theme, legal pages, offline page, strict CSP, weight budgets and AA contrast measured on every build. No third-party tool, no tracker, built with [lunar-aurora](https://github.com/yrbane/lunar-aurora) ([v0.6.0](https://github.com/yrbane/boilerplate/releases/tag/v0.6.0)).
+Static site starter that ticks the boxes — flash-free light/dark theme, legal pages, offline page, strict CSP, weight budgets and AA contrast measured on every build. No third-party tool, no tracker, built with [lunar-aurora](https://github.com/yrbane/lunar-aurora) ([v0.6.1](https://github.com/yrbane/boilerplate/releases/tag/v0.6.1)).
 
 [<img src="https://yrbane.github.io/shots/boilerplate.webp" alt="boilerplate screenshot" width="100%">](https://github.com/yrbane/boilerplate)
 
