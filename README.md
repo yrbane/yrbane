@@ -55,6 +55,18 @@ A GPU terminal emulator in Rust, inspired by kitty — but with the things I alw
 <tr>
 <td colspan="2" valign="top">
 
+**[Silex](https://github.com/yrbane/silex)** 🪨⚡
+An operating system written from scratch in Rust: a **capability-based microkernel**, UEFI only, zero legacy layers. First spark, **0.1.0**: a home-made UEFI loader that boots the kernel — and can also chain-load **Windows or Linux** from its menu — a 427-line kernel that re-checks its own page tables at every boot (never writable *and* executable), and **26 QEMU scenarios** to prove it. Desktop, network and SSH are next, one stone at a time.
+
+[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.1.0 — serial output of a boot under QEMU: kernel banner, 249 MiB usable, paging self-checks and « boot: ok »" width="100%">](https://github.com/yrbane/silex)
+
+`rust` `os` `microkernel` `uefi` `no_std` `tdd`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
 **[ortho](https://github.com/yrbane/claude-ortho)** ✍️🤖
 A **Claude Code mod** that spell-checks what you type: as you write in the prompt box, typos get a **red** underline and grammar slips a **blue** one, courtesy of a **local LanguageTool** server the mod starts on demand — code, URLs, paths and identifiers are left alone, and nothing ever leaves your machine. The text sent to Claude is never changed. Inside **[rustty](https://github.com/yrbane/rustty)**, hover an underlined word and a GPU-drawn tooltip offers the corrections; **one click fixes the word** in your draft. Built TDD on the engine's testing kit (mocked clock and network). `/plugin install ortho --marketplace yrbane/claude-ortho` and you're set.
 
