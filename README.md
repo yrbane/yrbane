@@ -260,7 +260,7 @@ Share one keyboard & mouse across Linux, macOS, Windows on LAN.
 <td width="50%" valign="top">
 
 **[debian13-admin](https://github.com/yrbane/debian13-admin)**
-Bootstrap, hardening & multi-domain management for Debian 13. 470 tests, zero deps.
+Bootstrap, hardening & multi-domain management for Debian 13. 471 tests, zero deps.
 
 [<img src="https://yrbane.github.io/shots/debian13-admin.webp" alt="debian13-admin docs screenshot" width="100%">](https://yrbane.github.io/debian13-admin/)
 
