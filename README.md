@@ -92,11 +92,11 @@ Latest release: [v0.6.6](https://github.com/silex-forge/basalte/releases/tag/v0.
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="28" height="28" align="absmiddle"> **[Galet](https://github.com/silex-forge/galet)** 🪨➡️<br><sub>Bootloader</sub>
-The **boot loader** of Silex: a UEFI x86_64 application in Rust that replaces GRUB. Boot menu of the systems the firmware knows, countdown, chain-loading (Windows, Linux…), then loads the Basalte kernel, builds its page tables, hands over the memory map and jumps in. Since **0.2.0** the menu is **drawn by the Jaspe toolkit** (a 212,992-byte binary); 28 QEMU scenarios, six of which compare screen captures pixel for pixel. *The image below is made of real captures of QEMU's screen (dark, then light), not mockups.* Unsigned: Secure Boot must be turned off.
+The **boot loader** of Silex: a UEFI x86_64 application in Rust that replaces GRUB. Boot menu of the systems the firmware knows, countdown, chain-loading (Windows, Linux…), then loads the Basalte kernel, builds its page tables, hands over the memory map and jumps in. Since **0.2.0** the menu is **drawn by the Jaspe toolkit**; **0.3.0** adds Silex's logo beside its entry (a 222,208-byte binary, under the 320 KiB ceiling). *The image below is made of real captures of QEMU's screen (dark, then light), not mockups.* Unsigned: Secure Boot must be turned off.
 
-[<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet 0.2.0 — real QEMU captures of the boot menu, dark then light theme: a “Silex — démarrage” panel with two entries and a 3 s countdown" width="100%">](https://github.com/silex-forge/galet)
+[<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet 0.3.0 — real QEMU captures of the boot menu, dark then light theme: a “Silex — démarrage” panel with two entries, Silex with its logo, and a 3 s countdown" width="100%">](https://github.com/silex-forge/galet)
 
-Latest release: [v0.2.0](https://github.com/silex-forge/galet/releases/tag/v0.2.0) (first one with a binary, `BOOTX64.EFI`)
+Latest release: [v0.3.0](https://github.com/silex-forge/galet/releases/tag/v0.3.0) (with the `BOOTX64.EFI` binary)
 
 `rust` `uefi` `bootloader` `no_std`
 
