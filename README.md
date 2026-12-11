@@ -55,10 +55,10 @@ A GPU terminal emulator in Rust, inspired by kitty — but with the things I alw
 <tr>
 <td colspan="2" valign="top">
 
-**[Silex](https://github.com/yrbane/silex)** 🪨⚡
+**[Silex](https://github.com/silex-forge/silex)** 🪨⚡
 An operating system written from scratch in Rust: a **capability-based microkernel**, UEFI only, zero legacy layers. First spark, **0.1.0**: a home-made UEFI loader that boots the kernel — and can also chain-load **Windows or Linux** from its menu — a 427-line kernel that re-checks its own page tables at every boot (never writable *and* executable), and **26 QEMU scenarios** to prove it. Desktop, network and SSH are next, one stone at a time. The kernel, boot loader, graphics toolkit, compiler and app directory now each have their own repository — see below.
 
-[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.1.0 — serial output of a boot under QEMU: kernel banner, 249 MiB usable, paging self-checks and « boot: ok »" width="100%">](https://github.com/yrbane/silex)
+[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.1.0 — serial output of a boot under QEMU: kernel banner, 249 MiB usable, paging self-checks and « boot: ok »" width="100%">](https://github.com/silex-forge/silex)
 
 `rust` `os` `microkernel` `uefi` `no_std` `tdd`
 
@@ -68,21 +68,21 @@ An operating system written from scratch in Rust: a **capability-based microkern
 <td colspan="2" valign="top">
 
 ### 🪨 Silex and its stones
-Silex is split into projects named after stones, each with its own repository, test bench and changelog: **Basalte** (kernel), **Galet** (boot loader), **Jaspe** (graphics toolkit), **Pyrite** (compiler) and **Géode** (app directory).
+Silex is split into projects named after stones, each with its own repository, test bench and changelog: **Basalte** (kernel), **Galet** (boot loader), **Jaspe** (graphics toolkit), **Pyrite** (compiler), **Géode** (app directory) and **Ardoise** (file system), all gathered in the [silex-forge](https://github.com/silex-forge) organisation.
 
-[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its stones: Silex assembles Basalte (kernel), Galet (boot loader), Jaspe (graphics toolkit), Pyrite (compiler) and Géode (app directory)" width="100%">](https://github.com/yrbane/silex)
+[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its stones: Silex assembles Basalte (kernel), Galet (boot loader), Jaspe (graphics toolkit), Pyrite (compiler) and Géode (app directory)" width="100%">](https://github.com/silex-forge/silex)
 
 </td>
 </tr>
 <tr>
 <td colspan="2" valign="top">
 
-**[Basalte](https://github.com/yrbane/basalte)** 🌋
+**[Basalte](https://github.com/silex-forge/basalte)** 🌋
 The **kernel** of Silex: a capability-based microkernel written from scratch in Rust (x86_64, UEFI). Memory, scheduling, messages and capabilities only — everything else will live in isolated processes. Done so far: kernel memory, interrupts, kernel objects and capabilities, processes with a preemptive scheduler, KPTI and speculative-execution defences, and the first **messages** (`call`/`receive`/`reply`, fast path). **46 QEMU scenarios** boot the real kernel and read its serial output. No desktop or files yet — the only program is a test `init`. Milestone 1.6 is in progress, and the sub-1 µs round-trip target was *missed* and documented as such.
 
-[<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte 0.5.23 — excerpt of the serial output of the boot scenario under QEMU" width="100%">](https://github.com/yrbane/basalte)
+[<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte 0.5.23 — excerpt of the serial output of the boot scenario under QEMU" width="100%">](https://github.com/silex-forge/basalte)
 
-Latest tag: **v0.5.4** · code at 0.5.23 (no GitHub release yet)
+Latest tag: **v0.5.4** · code at 0.5.25 (no GitHub release yet)
 
 `rust` `os` `microkernel` `capabilities` `uefi` `no_std`
 
@@ -91,7 +91,7 @@ Latest tag: **v0.5.4** · code at 0.5.23 (no GitHub release yet)
 <tr>
 <td colspan="2" valign="top">
 
-**[Galet](https://github.com/yrbane/galet)** 🪨➡️
+**[Galet](https://github.com/silex-forge/galet)** 🪨➡️
 The **boot loader** of Silex: a UEFI x86_64 application in Rust that replaces GRUB. Boot menu of the systems the firmware knows, countdown, chain-loading (Windows, Linux…), then loads the Basalte kernel, builds its page tables, hands over the memory map and jumps in. Extracted from Basalte with its history; QEMU scenarios cover the menu, countdown, failed launches and hostile entries. No tag yet: code at 0.1.1.
 
 No release yet.
@@ -103,14 +103,14 @@ No release yet.
 <tr>
 <td colspan="2" valign="top">
 
-**[Jaspe](https://github.com/yrbane/jaspe)** 💎
+**[Jaspe](https://github.com/silex-forge/jaspe)** 💎
 The **graphics toolkit** of Silex, rendered on the **CPU**, and its design system (“cut stone”: opaque surfaces, 45° bevelled corners, three-tone icons). Eleven `no_std` crates, no `unsafe`, no third-party dependency: fixed-point geometry, anti-aliased rasteriser, text (bidirectional included), IconPark icons, themes and twelve palettes, layout, widgets — tested with reference images, property tests, hostile inputs and Miri. No compositor yet. *The image below is a real render by Jaspe; the desktop mockup after it is an HTML mockup, not a render.*
 
-[<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe — real render of the widgets by the toolkit on the CPU: buttons, checkboxes, segments, text fields and lists, dark theme" width="100%">](https://github.com/yrbane/jaspe)
+[<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe — real render of the widgets by the toolkit on the CPU: buttons, checkboxes, segments, text fields and lists, dark theme" width="100%">](https://github.com/silex-forge/jaspe)
 
-Latest release: [v0.26.0](https://github.com/yrbane/jaspe/releases/tag/v0.26.0)
+Latest release: [v0.29.0](https://github.com/silex-forge/jaspe/releases/tag/v0.29.0)
 
-[<img src="https://yrbane.github.io/shots/jaspe-maquette.webp" alt="Jaspe — HTML mockup (not a render) of the Silex desktop: launcher, files, settings and a terminal" width="100%">](https://github.com/yrbane/jaspe)
+[<img src="https://yrbane.github.io/shots/jaspe-maquette.webp" alt="Jaspe — HTML mockup (not a render) of the Silex desktop: launcher, files, settings and a terminal" width="100%">](https://github.com/silex-forge/jaspe)
 
 *Desktop design mockup (HTML) — the target look, not yet rendered by the toolkit.*
 
@@ -121,10 +121,10 @@ Latest release: [v0.26.0](https://github.com/yrbane/jaspe/releases/tag/v0.26.0)
 <tr>
 <td colspan="2" valign="top">
 
-**[Géode](https://github.com/yrbane/geode)** 💠
+**[Géode](https://github.com/silex-forge/geode)** 💠
 The **app directory** of Silex, so that installing an app is safe by construction — nothing runs unverified, nothing is granted unaccepted. Every file of a package is a “crystal” addressed by its hash (Merkle tree). Built so far: the canonical format, the app card, the deterministic `.geode` package, a `geode check/pack/inspect` tool and home-made fuzzing. Signatures, repository and client are still to do.
 
-Latest release: [v0.3.0](https://github.com/yrbane/geode/releases/tag/v0.3.0) (code at 0.4.0)
+Latest release: [v0.3.0](https://github.com/silex-forge/geode/releases/tag/v0.3.0) (code at 0.4.0)
 
 `rust` `packages` `merkle` `fuzzing` `no_std`
 
@@ -133,12 +133,24 @@ Latest release: [v0.3.0](https://github.com/yrbane/geode/releases/tag/v0.3.0) (c
 <tr>
 <td colspan="2" valign="top">
 
-**[Pyrite](https://github.com/yrbane/pyrite)** 🔥
+**[Pyrite](https://github.com/silex-forge/pyrite)** 🔥
 The **Rust compiler** of Silex — so that Silex compiles Silex. The plan: `rustc` with **Cranelift** as the only code generator, the `wild` linker, a home-made assembler and build tool, a `libc`-free standard library, every proc-macro in a capability-less process. **Design only for now**: a sourced feasibility study and milestone plans — no code, nothing measured.
 
-Latest release: [v0.1.0](https://github.com/yrbane/pyrite/releases/tag/v0.1.0)
+Latest release: [v0.1.0](https://github.com/silex-forge/pyrite/releases/tag/v0.1.0)
 
 `rust` `compiler` `cranelift` `design`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**[Ardoise](https://github.com/silex-forge/ardoise)** 🪧
+The **file system** of Silex: every block verified, every power cut survived, every image treated as hostile. The whole tree is **copy-on-write** — nothing is rewritten in place except the superblock — so there is no journal to replay and no `fsck` after a crash. A CRC32C in every parent pointer, every field of an image checked (a fuzzing bench mutates 107 of them). **Verified reading only so far**: online writing, quotas and the Silex service are in progress. A host tool (`mkfs`, `ls`, `check`) lets you try it.
+
+Latest release: [v0.2.0](https://github.com/silex-forge/ardoise/releases/tag/v0.2.0) (code at 0.2.1)
+
+`rust` `filesystem` `copy-on-write` `fuzzing` `no_std`
 
 </td>
 </tr>
