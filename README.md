@@ -78,11 +78,11 @@ Silex is split into projects named after stones, each with its own repository, t
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="28" height="28" align="absmiddle"> **[Basalte](https://github.com/silex-forge/basalte)** 🌋<br><sub>Kernel</sub>
-The **kernel** of Silex: a capability-based microkernel written from scratch in Rust (x86_64, UEFI). Memory, scheduling, messages and capabilities only — everything else will live in isolated processes. Done so far: kernel memory, interrupts, kernel objects and capabilities, processes with a preemptive scheduler, KPTI and speculative-execution defences, and the first **messages** (`call`/`receive`/`reply`, fast path). **49 QEMU scenarios** boot the real kernel and read its serial output. No desktop or files yet — the only program is a test `init`. Milestone 1.6 (messages) is closed and its independent final review is being fixed; the sub-1 µs round-trip target was *missed* and documented as such.
+The **kernel** of Silex: a capability-based microkernel written from scratch in Rust (x86_64, UEFI). Memory, scheduling, messages and capabilities only — everything else will live in isolated processes. Done so far: kernel memory, interrupts, kernel objects and capabilities, processes with a preemptive scheduler, KPTI and speculative-execution defences, and the first **messages** (`call`/`receive`/`reply`, fast path). No desktop or files yet — the only program is a test `init`. Milestone 1.6 (messages) is closed and reviewed; milestone 1.7 (`init`) is in progress; the sub-1 µs round-trip target was *missed* and documented as such. **Security note from the repository:** versions 0.6.2 to 0.6.10 carry a use-after-free in the kernel (finding C1 of the independent review of 2026-12-12), including version 0.6.6 published under a tag: an unprivileged process that `call`s a receiver belonging to a dying process, moving the last handle of the `Endpoint` in the message, makes the record of that object be released before the kernel registers the waiting caller in it — a write into freed memory, then a double free. Fixed in 0.6.11 (the caller holds the `Endpoint` before delivery; proven under QEMU by the `uaf:` probe), not yet published under a tag. Do not use any version from 0.6.2 to 0.6.10.
 
 [<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte — excerpt of the serial output of the boot scenario under QEMU" width="100%">](https://github.com/silex-forge/basalte)
 
-Latest release: [v0.6.6](https://github.com/silex-forge/basalte/releases/tag/v0.6.6) · milestone 1.7 (`init`) open in 0.6.7
+Latest release: [v0.6.6](https://github.com/silex-forge/basalte/releases/tag/v0.6.6) · milestone 1.7 (`init`) in progress
 
 `rust` `os` `microkernel` `capabilities` `uefi` `no_std`
 
@@ -110,7 +110,7 @@ The **graphics toolkit** of Silex, rendered on the **CPU**, and its design syste
 
 [<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe — real render of the widgets by the toolkit on the CPU: buttons, checkboxes, segments, text fields and lists, dark theme" width="100%">](https://github.com/silex-forge/jaspe)
 
-Latest release: [v0.40.0](https://github.com/silex-forge/jaspe/releases/tag/v0.40.0) (the stones' logos and palette)
+Latest release: [v0.41.3](https://github.com/silex-forge/jaspe/releases/tag/v0.41.3) (a window is never left empty)
 
 [<img src="https://yrbane.github.io/shots/jaspe-maquette.webp" alt="Jaspe — HTML mockup (not a render) of the Silex desktop: launcher, files, settings and a terminal" width="100%">](https://github.com/silex-forge/jaspe)
 
@@ -126,7 +126,7 @@ Latest release: [v0.40.0](https://github.com/silex-forge/jaspe/releases/tag/v0.4
 <img src="https://yrbane.github.io/logos/geode.svg" alt="" width="28" height="28" align="absmiddle"> **[Géode](https://github.com/silex-forge/geode)** 💠<br><sub>Applications</sub>
 The **app directory** of Silex, so that installing an app is safe by construction — nothing runs unverified, nothing is granted unaccepted. Every file of a package is a “crystal” addressed by its hash (Merkle tree). Built so far: the canonical format, the app card, the deterministic `.geode` package, a `geode check/pack/inspect` tool and home-made fuzzing. Since 0.5.0: **signatures and a chain of trust** — the client refuses each known attack on package repositories, one test per attack (Ed25519 only for now). Repository and client are still to do: Géode installs nothing yet. App store and system updates are planned, designed, not built.
 
-Latest release: [v0.4.0](https://github.com/silex-forge/geode/releases/tag/v0.4.0) (code at 0.5.0)
+Latest release: [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.1)
 
 `rust` `packages` `merkle` `fuzzing` `no_std`
 
@@ -148,9 +148,9 @@ Latest release: [v0.1.0](https://github.com/silex-forge/pyrite/releases/tag/v0.1
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="28" height="28" align="absmiddle"> **[Ardoise](https://github.com/silex-forge/ardoise)** 🪧<br><sub>Files</sub>
-The **file system** of Silex: every block verified, every power cut survived, every image treated as hostile. The whole tree is **copy-on-write** — nothing is rewritten in place except the superblock — so there is no journal to replay and no `fsck` after a crash. A CRC32C in every parent pointer, every field of an image checked (a fuzzing bench mutates them). Format v1, frozen down to the byte and read back identically by an independent Python reader. **Verified reading only so far**: online writing, quotas and the Silex service are still to do; per-user encryption is planned, not written. A host tool (`mkfs`, `ls`, `check`) lets you try it.
+The **file system** of Silex: every block verified, every power cut survived, every image treated as hostile. The whole tree is **copy-on-write** — nothing is rewritten in place except the superblock — so there is no journal to replay and no `fsck` after a crash. A CRC32C in every parent pointer, every field of an image checked (a fuzzing bench mutates them). Format v2, first adversarial review closed and its 21 findings fixed. **Verified reading, writing in progress (milestone A.2)**: the Silex service is still to do; per-user encryption is planned, not written. A host tool (`mkfs`, `ls`, `check`) lets you try it.
 
-Latest release: [v0.2.0](https://github.com/silex-forge/ardoise/releases/tag/v0.2.0) (code at 0.2.2)
+Latest release: [v0.3.1](https://github.com/silex-forge/ardoise/releases/tag/v0.3.1)
 
 `rust` `filesystem` `copy-on-write` `fuzzing` `no_std`
 
@@ -160,9 +160,9 @@ Latest release: [v0.2.0](https://github.com/silex-forge/ardoise/releases/tag/v0.
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/obsidienne.svg" alt="" width="28" height="28" align="absmiddle"> **[Obsidienne](https://github.com/silex-forge/obsidienne)** 🖤<br><sub>Vault</sub>
-The **password vault** of Silex: a service, `vaultd`, that **no application can read**. An app asks for a fill-in, the user picks the entry in a window drawn by the system, and only the chosen secret leaves, once, to the app or site it is bound to — like the black, opaque volcanic glass it is named after: you see your reflection, never through it. **Milestone O.1 closed, on the host**: design, a format v1 specified down to the byte and its `obsidienne-format` crate, six hours of fuzzing without a single defect. Its cryptography now comes from **Onyx**. Nothing installs on Silex yet: the vault engine is the next milestone.
+The **password vault** of Silex: a service, `vaultd`, that **no application can read**. An app asks for a fill-in, the user picks the entry in a window drawn by the system, and only the chosen secret leaves, once, to the app or site it is bound to — like the black, opaque volcanic glass it is named after: you see your reflection, never through it. **Milestone O.1 closed, milestone O.2 (vault engine) in progress, on the host**: design, a format v1 specified down to the byte and its `obsidienne-format` crate, six hours of fuzzing without a single defect. Its cryptography now comes from **Onyx**. Nothing installs on Silex yet: the vault engine (milestone O.2) is in progress, on the host.
 
-Latest release: [v0.2.1](https://github.com/silex-forge/obsidienne/releases/tag/v0.2.1)
+Latest release: [v0.2.9](https://github.com/silex-forge/obsidienne/releases/tag/v0.2.9)
 
 `rust` `password-manager` `cryptography` `design`
 
@@ -172,9 +172,9 @@ Latest release: [v0.2.1](https://github.com/silex-forge/obsidienne/releases/tag/
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/onyx.svg" alt="" width="28" height="28" align="absmiddle"> **[Onyx](https://github.com/silex-forge/onyx)** 🔏<br><sub>Cryptography</sub>
-The **shared cryptography layer** of Silex. Onyx is the stone seals were carved in: it seals, derives and verifies for the whole system. Authenticated encryption, key derivation, Argon2id, SHA-256 and strict Ed25519 signatures, behind an interface that rules out the classic blunders: a nonce is used only once (reusing it does not compile), domain separation is mandatory, keys erase themselves. **Rust only, not a line of C**, checked with `cargo tree`. And said plainly: **no published audit** — neither of Onyx nor of the crates it wraps at the versions it uses; an audit is required before any 1.0, it is not a production-ready library.
+The **shared cryptography layer** of Silex. Onyx is the stone seals were carved in: it seals, derives and verifies for the whole system. Authenticated encryption, key derivation, Argon2id, SHA-256 and strict Ed25519 signatures, behind an interface that rules out the classic blunders: a nonce is used only once (reusing it does not compile), domain separation is mandatory, keys erase themselves. **Rust only, not a line of C**, checked with `cargo tree`. Two independent reviews found flaws in it, all fixed (up to 0.13.0). And said plainly: **no published audit** — neither of Onyx nor of the crates it wraps at the versions it uses; an audit is required before any 1.0, it is not a production-ready library.
 
-Latest release: [v0.2.0](https://github.com/silex-forge/onyx/releases/tag/v0.2.0)
+Latest release: [v0.13.0](https://github.com/silex-forge/onyx/releases/tag/v0.13.0)
 
 `rust` `cryptography` `no-c` `no_std` `not-yet-audited`
 
