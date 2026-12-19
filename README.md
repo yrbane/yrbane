@@ -56,11 +56,11 @@ A GPU terminal emulator in Rust, inspired by kitty — but with the things I alw
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="28" height="28" align="absmiddle"> **[Silex](https://github.com/silex-forge/silex)** 🪨⚡<br><sub>System</sub>
-An operating system written from scratch in Rust — a **capability-based microkernel**, UEFI only, zero legacy layers — that **already boots to its desktop on a real machine**! On a commercial laptop (key **0.22.0**, one machine tested so far): graphical desktop, **Matériel** hardware inventory, **Fichiers** file explorer, **USB mouse**, and clean **power off**. In **0.26.0** under a VM (QEMU + OVMF), additionally: **Galet 0.8.1** (native resolution up to 3,840 × 2,400 without dropping below the firmware mode, dressed menu, errors explained in French), **Notes** saving atomically and warning before losing modified text, and full screen diagnostics. Honest limits: nothing newer than key 0.22.0 has run on real hardware yet, files live in memory (nothing survives shutdown), no disk driver yet, no network, no terminal, and the screen stayed at 800 × 600 on the tested machine. Assembled from ten stones — see below and the **[project site](https://silex-forge.github.io/)**.
+An operating system written from scratch in Rust — a **capability-based microkernel**, UEFI only, zero legacy layers — that **already boots to its desktop on a real machine**! On a commercial laptop (earlier key, one machine tested so far): graphical desktop in 800 × 600, **Matériel** hardware inventory, **Fichiers** file explorer in memory, **USB mouse**, and clean **power off**. In **0.29.0** under a VM (QEMU + OVMF), additionally: **persistent files** on a dedicated NVMe test partition (`silex-essai`, plus read-only Linux ext4 inspection), a **first network** over `virtio-net` (DHCP, DNS, TCP), **Galet 0.8.1** (native resolution up to 3,840 × 2,400 without dropping below the firmware mode, dressed menu, errors explained in French), and **Notes** saving atomically and warning before losing modified text. Honest limits: nothing newer (disk, persistent files, network, Galet 0.8.1) has run on real hardware yet; no real network card driver or Wi-Fi yet, no terminal, no ready-to-install binary, and the screen stayed at 800 × 600 on the tested machine. Assembled from ten stones — see below and the **[project site](https://silex-forge.github.io/)**.
 
-[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.26.0 — QEMU VM captures of the desktop: Fichiers explorer on an in-memory volume on the left, Matériel hardware inventory on the right" width="100%">](https://silex-forge.github.io/)
+[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.29.0 — QEMU VM captures of the desktop: Fichiers explorer on the persistent silex-essai test partition on the left, Matériel hardware inventory on the right" width="100%">](https://silex-forge.github.io/)
 
-Latest release: [v0.26.0](https://github.com/silex-forge/silex/releases/tag/v0.26.0) · **[Project site](https://silex-forge.github.io/)**
+Latest release: [v0.29.0](https://github.com/silex-forge/silex/releases/tag/v0.29.0) · **[Project site](https://silex-forge.github.io/)**
 
 `rust` `os` `microkernel` `uefi` `no_std` `tdd`
 
@@ -72,7 +72,7 @@ Latest release: [v0.26.0](https://github.com/silex-forge/silex/releases/tag/v0.2
 ### 🪨 Silex and its stones
 Silex is split into projects named after stones, each with its own repository, test bench and changelog: **Basalte** (kernel), **Galet** (boot loader), **Quartz** (drivers), **Jaspe** (graphics toolkit), **Ardoise** (file system), **Géode** (app directory), **Pyrite** (compiler), **Obsidienne** (password vault) and **Onyx** (shared cryptography), all gathered in the [silex-forge](https://github.com/silex-forge) organisation and presented on [silex-forge.github.io](https://silex-forge.github.io/). Ten stones, ten logos — one SVG file each, the same everywhere.
 
-[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its ten stones: Silex assembles Basalte (kernel), Galet (boot loader), Quartz (drivers), Jaspe (graphics toolkit), Ardoise (file system), Géode (app directory), Pyrite (compiler), Obsidienne (password vault) and Onyx (shared cryptography), each with its logo" width="100%">](https://silex-forge.github.io/)
+[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its ten stones: Silex 0.29.0 assembles Basalte (kernel), Galet (boot loader), Quartz (drivers), Jaspe (graphics toolkit), Ardoise (file system), Géode (app directory), Pyrite (compiler), Obsidienne (password vault) and Onyx (shared cryptography), each with its logo" width="100%">](https://silex-forge.github.io/)
 
 </td>
 </tr>
@@ -80,9 +80,9 @@ Silex is split into projects named after stones, each with its own repository, t
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="28" height="28" align="absmiddle"> **[silex-forge.github.io](https://silex-forge.github.io/)** 🌐<br><sub>Project site</sub>
-The **official Silex website** (French and English, **v1.7.0**): honest status separating real-hardware results from VM-only features, screenshots of the first desktop and Galet 0.8, an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table, all ten stones, architecture diagram, roadmap and direct release links. **[Live site](https://silex-forge.github.io/)**
+The **official Silex website** (French and English): honest status separating real-hardware results from VM-only features, screenshots of the desktop and Galet 0.8.1, an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table, all ten stones, architecture diagram, roadmap and direct release links. **[Live site](https://silex-forge.github.io/)**
 
-[<img src="https://yrbane.github.io/shots/silex-site.webp" alt="silex-forge.github.io (v1.7.0) in dark theme — Silex project overview, status and its ten stones" width="100%">](https://silex-forge.github.io/)
+[<img src="https://yrbane.github.io/shots/silex-site.webp" alt="silex-forge.github.io in dark theme — Silex 0.29.0 project overview, status and its ten stones" width="100%">](https://silex-forge.github.io/)
 
 `html` `css` `static-site` `fr-en`
 
@@ -92,11 +92,11 @@ The **official Silex website** (French and English, **v1.7.0**): honest status s
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="28" height="28" align="absmiddle"> **[Basalte](https://github.com/silex-forge/basalte)** 🌋<br><sub>Kernel</sub>
-The **kernel** of Silex: a capability-based microkernel written from scratch in Rust (x86_64, UEFI). Memory, scheduling, messages and capabilities only — drivers, files and the desktop run in isolated processes supervised by `init`. In **0.10.1**: shipped kernel announces its variant (`kernel: shipped`, no development syscalls), **SMBIOS tables** handed as a sealed read-only copy to a single service (`smbios` capability), service logging (`log`), **ACPI power off** (`power`, verified on a commercial laptop with 0.7.16), secondary core wakeup, GOP screen traces, 95 QEMU scenarios, and the earlier 0.6.2–0.6.10 use-after-free fixed since 0.6.11. Silex 0.26.0 still pins 0.7.17; nothing newer than 0.7.16 has run on real hardware.
+The **kernel** of Silex: a capability-based microkernel written from scratch in Rust (x86_64, UEFI). Memory, scheduling, messages and capabilities only — drivers, files and the desktop run in isolated processes supervised by `init`. In **0.17.2**: **multi-core SMP scheduling** across all booted cores (per-core queues, work stealing, cross-core TLB invalidation), **shared read-only executable boot images** projected without copying, a **256 KiB boot stack** with a guard page and in-place kernel init independent of compiler frame sizes, **SMBIOS tables** handed as a sealed read-only copy (`smbios` capability), service logging (`log`), **ACPI power off** (`power`, verified on a commercial laptop on an earlier build), GOP screen traces, and 102 QEMU scenarios. *Nothing newer than the earlier laptop build has run on real hardware.*
 
 [<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte — excerpt of the serial output of the boot scenario under QEMU" width="100%">](https://github.com/silex-forge/basalte)
 
-Latest release: [v0.10.1](https://github.com/silex-forge/basalte/releases/tag/v0.10.1)
+Latest release: [v0.17.2](https://github.com/silex-forge/basalte/releases/tag/v0.17.2)
 
 `rust` `os` `microkernel` `capabilities` `uefi` `no_std`
 
@@ -106,9 +106,9 @@ Latest release: [v0.10.1](https://github.com/silex-forge/basalte/releases/tag/v0
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="28" height="28" align="absmiddle"> **[Galet](https://github.com/silex-forge/galet)** 🪨➡️<br><sub>Bootloader</sub>
-A **294 KB UEFI x86_64 bootloader in Rust — zero C** — that replaces GRUB for booting Silex. Graphical boot menu drawn by Jaspe with Silex's logo, chain-loading (Windows, Linux…), loading Basalte and recovering the preserved kernel log to `\silex\dmesg.log`. In **0.8.1**: picks the panel's **native resolution** up to 3,840 × 2,400 across all GOP outputs **without ever dropping below the firmware's mode** (and retries if a mode is refused), **dressed menu** showing screen mode, reason and key help, manual mode selection with the arrow keys, Escape safe mode, **loading errors explained in French**, full screen diagnostic report, and verified SMBIOS entry point handed to the kernel — plus an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table on the project site. *Real QEMU capture below; not yet tested on real hardware since 0.6.0.* Unsigned: Secure Boot must be turned off.
+A **294 KB UEFI x86_64 bootloader in Rust — zero C** — that replaces GRUB for booting Silex. Graphical boot menu drawn by Jaspe with Silex's logo, chain-loading (Windows, Linux…), loading Basalte and recovering the preserved kernel log to `\silex\dmesg.log`. In **0.8.1**: picks the panel's **native resolution** up to 3,840 × 2,400 across all GOP outputs **without ever dropping below the firmware's mode** (and retries if a mode is refused), **dressed menu** showing screen mode, reason and key help, manual mode selection with the arrow keys, Escape safe mode, **loading errors explained in French**, full screen diagnostic report, and verified SMBIOS entry point handed to the kernel — plus an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table on the project site. *Real QEMU capture below; 0.8.1 has not yet been tested on real hardware.* Unsigned: Secure Boot must be turned off.
 
-[<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet 0.8 — real QEMU VM capture (2,560 × 1,600) of the dressed boot menu: Silex — démarrage panel with Silex, its logo and Silex — diagnostic, screen mode and key help below" width="100%">](https://github.com/silex-forge/galet)
+[<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet 0.8.1 — real QEMU VM capture (2,560 × 1,600) of the dressed boot menu: Silex — démarrage panel with Silex, its logo and Silex — diagnostic, screen mode and key help below" width="100%">](https://github.com/silex-forge/galet)
 
 Latest release: [v0.8.1](https://github.com/silex-forge/galet/releases/tag/v0.8.1) · **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)**
 
@@ -120,11 +120,11 @@ Latest release: [v0.8.1](https://github.com/silex-forge/galet/releases/tag/v0.8.
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/quartz.svg" alt="" width="28" height="28" align="absmiddle"> **[Quartz](https://github.com/silex-forge/quartz)** 🔮<br><sub>Drivers</sub>
-The **user-space drivers** of Silex: one confined process per driver, pure logic with zero third-party dependencies. In **0.16.1**: device manager (`quartz-devmgr`) holding the hardware roots alone, **PS/2** and **USB xHCI** drivers (keyboard and mouse), and hardware inventory (`quartz-inventory`). On a commercial laptop: two xHCI controllers handed to the driver and a working USB mouse. Honest limits: no disk driver yet, no IOMMU, no USB hubs, no touchpad.
+The **user-space drivers** of Silex: one confined process per driver, pure logic with zero third-party dependencies. In **0.21.0**: device manager (`quartz-devmgr`) holding the hardware roots alone, **PS/2** and **USB xHCI** drivers (keyboard and mouse — two xHCI controllers and a working USB mouse verified on a commercial laptop on an earlier build), hardware inventory (`quartz-inventory`), plus under QEMU only: an **NVMe** driver (`quartz-nvmed`) behind separate read-only (`quartz-diskd`) and test-partition write (`quartz-partd`) relays, and a **`virtio-net`** network driver (`quartz-netd`). Honest limits: neither NVMe nor `virtio-net` has run on real hardware, no real network card or Wi-Fi driver yet, no IOMMU, no USB hubs, no touchpad.
 
-Latest release: [v0.16.1](https://github.com/silex-forge/quartz/releases/tag/v0.16.1)
+Latest release: [v0.21.0](https://github.com/silex-forge/quartz/releases/tag/v0.21.0)
 
-`rust` `drivers` `usb-xhci` `ps2` `no_std` `miri`
+`rust` `drivers` `nvme` `virtio-net` `usb-xhci` `ps2` `no_std` `miri`
 
 </td>
 </tr>
@@ -132,11 +132,11 @@ Latest release: [v0.16.1](https://github.com/silex-forge/quartz/releases/tag/v0.
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/jaspe.svg" alt="" width="28" height="28" align="absmiddle"> **[Jaspe](https://github.com/silex-forge/jaspe)** 💎<br><sub>Interface</sub>
-The **graphics toolkit** of Silex, rendered on the **CPU**, and its design system (“cut stone”): `no_std` crates, zero `unsafe`, zero third-party dependencies. In **0.60.1**, Jaspe draws the **first complete Silex desktop**: full-screen launcher, Alt-Tab, integer scaling (×1/×2/×3), keyboard-only window management, **Fichiers** explorer (`F2` renames), **Matériel** inventory (named PCI functions) and **Notes** opening and saving files, **asking before losing modified text** and letting you edit an existing line (under QEMU). Visual effects (transparency, blur) wait for the future GPU renderer. *The image below is a real VM capture of Jaspe rendering Silex's desktop, no longer a mockup.*
+The **graphics toolkit** of Silex, rendered on the **CPU**, and its design system (“cut stone”): `no_std` crates, zero `unsafe`, zero third-party dependencies. In **0.65.0**, Jaspe draws the **complete Silex desktop**: full-screen launcher, Alt-Tab, integer scaling (×1/×2/×3), keyboard-only window management, **Fichiers** explorer (`F2` renames), **Matériel** inventory (named PCI functions), **Notes** opening and saving files and asking before losing modified text, plus **Réglages** with all **13 categories**, live search, a schema-validated settings store (`jaspe-reglages`) applying theme, accent, scale and keyboard layout immediately, a network panel (`jaspe-reseau`) with masked secret fields, and the out-of-process display protocol **`jaspe-wire`** (settings, network panel and `jaspe-wire` tested on the host, not yet wired into Silex or run on real hardware). Visual effects (transparency, blur) wait for the future GPU renderer. *The image below is a real QEMU VM capture of Jaspe rendering Silex's desktop, no longer a mockup.*
 
-[<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe 0.60.1 — real QEMU VM capture of Notes saving essai.txt on the Silex desktop" width="100%">](https://github.com/silex-forge/jaspe)
+[<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe 0.65.0 — real QEMU VM capture of Notes saving essai.txt on the Silex desktop" width="100%">](https://github.com/silex-forge/jaspe)
 
-Latest release: [v0.60.1](https://github.com/silex-forge/jaspe/releases/tag/v0.60.1)
+Latest release: [v0.65.0](https://github.com/silex-forge/jaspe/releases/tag/v0.65.0)
 
 `rust` `gui` `desktop` `cpu-rendering` `no_std`
 
@@ -146,9 +146,9 @@ Latest release: [v0.60.1](https://github.com/silex-forge/jaspe/releases/tag/v0.6
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="28" height="28" align="absmiddle"> **[Ardoise](https://github.com/silex-forge/ardoise)** 🪧<br><sub>Files</sub>
-The **file system** of Silex: copy-on-write tree, CRC32C in every parent pointer, every image treated as hostile. In **0.11.1**: isolated `ardoised` service (`SFS1` protocol) serving Fichiers and Notes on an **8 MiB in-memory volume** (nothing survives shutdown), atomic file replacement (`Client::replace`), **read-only ext4** reader (`ardoise-ext4` and `ext4d`, not shipped in the boot image) and `ardoise-disk` crate ready for future disk drivers. No real disk is read or written yet.
+The **file system** of Silex: copy-on-write tree, CRC32C in every parent pointer, every image treated as hostile. In **0.17.0** (under QEMU only): isolated `ardoised` service (`SFS1` protocol) mounting or formatting the dedicated **`silex-essai` NVMe test partition** through Quartz's write relay (falling back to an 8 MiB in-memory volume when absent), atomic file replacement (`Client::replace`), **read-only ext4** service (`ext4d`) reading an NVMe disk through Quartz's read-only relay, **subtree-confined derived handles** and **per-client private folders** enforced by kernel-tagged endpoint identity (still unencrypted on disk until Obsidienne and Onyx add encryption at rest). No real disk has been read or written yet.
 
-Latest release: [v0.11.1](https://github.com/silex-forge/ardoise/releases/tag/v0.11.1)
+Latest release: [v0.17.0](https://github.com/silex-forge/ardoise/releases/tag/v0.17.0)
 
 `rust` `filesystem` `copy-on-write` `ext4-ro` `no_std`
 
@@ -158,7 +158,7 @@ Latest release: [v0.11.1](https://github.com/silex-forge/ardoise/releases/tag/v0
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/geode.svg" alt="" width="28" height="28" align="absmiddle"> **[Géode](https://github.com/silex-forge/geode)** 💠<br><sub>Applications</sub>
-The **app directory** of Silex, so that installing an app is safe by construction — nothing runs unverified, nothing is granted unaccepted. Every file of a package is a “crystal” addressed by its hash (Merkle tree). Built so far: the canonical format, the app card, the deterministic `.geode` package, a `geode check/pack/inspect` tool and home-made fuzzing. Since 0.5.0: **signatures and a chain of trust** — the client refuses each known attack on package repositories, one test per attack (Ed25519 only for now). Repository and client are still to do: Géode installs nothing yet. App store and system updates are planned, designed, not built.
+The **app directory** of Silex, so that installing an app is safe by construction — nothing runs unverified, nothing is granted unaccepted. Every file of a package is a “crystal” addressed by its hash (Merkle tree). Built so far (in **0.5.1**): the canonical format, the app card, the deterministic `.geode` package, a `geode check/pack/inspect` tool, home-made fuzzing, and **signatures with a chain of trust** — the client refuses each known attack on package repositories, one test per attack (Ed25519 only for now). Repository and client are still to do: Géode installs nothing yet. App store and system updates are planned, designed, not built.
 
 Latest release: [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.1)
 
@@ -170,11 +170,11 @@ Latest release: [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/pyrite.svg" alt="" width="28" height="28" align="absmiddle"> **[Pyrite](https://github.com/silex-forge/pyrite)** 🔥<br><sub>Compiler</sub>
-The **Rust compiler** of Silex — so that Silex compiles Silex. The plan: `rustc` with **Cranelift** as the only code generator, the `wild` linker, a home-made assembler and build tool, a `libc`-free standard library, every proc-macro in a capability-less process. **Design only for now**: a sourced feasibility study and milestone plans — no code, nothing measured.
+The **Rust compiler** of Silex — so that Silex compiles Silex. In **0.17.1** (under QEMU only, never on real hardware): a working **`libc`-free Rust toolchain** targeting Silex — `std` ported to Silex, `rustc` with **Cranelift**, the **`wild`** linker, home-made `silex-as` assembler, and **`sbuild`** (native `Cargo.toml`/`Cargo.lock` planner, capability-sandboxed `build.rs` scripts, Onyx SHA-256 fingerprints, quota-aware parallelism). Inside Silex under QEMU, **`sbuild` builds and runs unit tests of Basalte kernel crates** (`basalte-frame-alloc`, `basalte-cap`), producing byte-identical `.rlib`s to the host. Full kernel self-compilation and self-hosting remain ahead.
 
-Latest release: [v0.1.0](https://github.com/silex-forge/pyrite/releases/tag/v0.1.0)
+Latest release: [v0.17.1](https://github.com/silex-forge/pyrite/releases/tag/v0.17.1)
 
-`rust` `compiler` `cranelift` `design`
+`rust` `compiler` `cranelift` `wild` `sbuild` `no-libc`
 
 </td>
 </tr>
