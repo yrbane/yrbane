@@ -56,7 +56,7 @@ A GPU terminal emulator in Rust, inspired by kitty — but with the things I alw
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="28" height="28" align="absmiddle"> **[Silex](https://github.com/silex-forge/silex)** 🪨⚡<br><sub>System</sub>
-An operating system written from scratch in Rust — a **capability-based microkernel**, UEFI only, zero legacy layers — that **already boots to its desktop on a real machine**! On a commercial laptop (earlier key, one machine tested so far): graphical desktop in 800 × 600, **Matériel** hardware inventory, **Fichiers** file explorer in memory, **USB mouse**, and clean **power off**. In **0.42.0** under a VM (QEMU + OVMF), additionally: **`virtio-gpu` display** (hardware cursor, live resizing, crash recovery back to the firmware screen), **persistent files and settings** on a dedicated NVMe test partition (`silex-essai`, plus read-only Linux ext4 inspection) with **per-client quotas** and **per-service private folders** enforced by kernel-tagged endpoints (still unencrypted on disk in 0.42.0; encryption at rest is built in Ardoise 0.21.0 and not yet wired into Silex), **exact PCI class isolation** per driver and **`boot-entry:`** scoped boot-image access (no service holds the whole boot image anymore), **Fichiers** with copy/cut/paste and navigation history, **Réglages** (all 13 categories) and its **Réseau** panel, a first **Terminal** window (provisional echo session), **Notes** saving atomically and warning before losing modified text, networking over `virtio-net` (DHCP, DNS, TCP, **HTTPS/TLS 1.3** probe) and **WPA2 Wi-Fi** tested with a real card passed through to QEMU, **IOMMU DMA isolation**, **Galet 0.8.1** (native resolution up to 3,840 × 2,400 without dropping below the firmware mode, dressed menu, errors explained in French), and **Pyrite 0.19.1** building a byte-for-byte reproducible, codegen-checked Basalte kernel inside Silex that boots on 4 cores. Honest limits: nothing newer (disk, persistent files and settings, `virtio-gpu`, network, HTTPS, direct Wi-Fi on real hardware, Terminal, Pyrite, Galet 0.8.1) has run directly on real hardware yet; no shell or PTY yet (Terminal is an echo session only), no out-of-process desktop apps yet, no ready-to-install binary, and the screen stayed at 800 × 600 on the tested machine. Assembled from ten stones — see below and the **[project site](https://silex-forge.github.io/)**.
+An operating system written from scratch in Rust — a **capability-based microkernel**, UEFI only, zero legacy layers — that **already boots to its desktop on a real machine**! On a commercial laptop (earlier key, one machine tested so far): graphical desktop in 800 × 600, **Matériel** hardware inventory, **Fichiers** file explorer in memory, **USB mouse**, and clean **power off**. In **0.42.0** under a VM (QEMU + OVMF), additionally: **`virtio-gpu` display** (hardware cursor, live resizing, crash recovery back to the firmware screen), **persistent files and settings** on a dedicated NVMe test partition (`silex-essai`, plus read-only Linux ext4 inspection) with **per-client quotas** and **per-service private folders** enforced by kernel-tagged endpoints (still unencrypted on disk in 0.42.0; encryption at rest is built in Ardoise 0.21.0 and not yet wired into Silex), **exact PCI class isolation** per driver and **`boot-entry:`** scoped boot-image access (no service holds the whole boot image anymore), **Fichiers** with copy/cut/paste and navigation history, **Réglages** (all 13 categories) and its **Réseau** panel, a first **Terminal** window (provisional echo session), **Notes** saving atomically and warning before losing modified text, networking over `virtio-net` (DHCP, DNS, TCP, **HTTPS/TLS 1.3** probe) and **WPA2 Wi-Fi** tested with a real card passed through to QEMU, **IOMMU DMA isolation**, **Galet 0.8.1** (native resolution up to 3,840 × 2,400 without dropping below the firmware mode, dressed menu, errors explained in French), and **Pyrite 0.19.1** building a byte-for-byte reproducible, codegen-checked Basalte kernel inside Silex that boots on 4 cores. Honest limits: nothing newer (disk, persistent files and settings, `virtio-gpu`, network, HTTPS, direct Wi-Fi on real hardware, Terminal, Pyrite, Galet 0.8.1) has run directly on real hardware yet; no shell or PTY yet (Terminal is an echo session only), no out-of-process desktop apps yet, no ready-to-install binary, and the screen stayed at 800 × 600 on the tested machine. Assembled from twelve stones — see below and the **[project site](https://silex-forge.github.io/)**.
 
 [<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex 0.42.0 — QEMU VM captures of the desktop: Réglages (Réseau panel, connected over virtio-net) on the left, Terminal (provisional echo session) on the right" width="100%">](https://silex-forge.github.io/)
 
@@ -70,9 +70,9 @@ Latest release: [v0.42.0](https://github.com/silex-forge/silex/releases/tag/v0.4
 <td colspan="2" valign="top">
 
 ### 🪨 Silex and its stones
-Silex is split into projects named after stones, each with its own repository, test bench and changelog: **Basalte** (kernel), **Galet** (boot loader), **Quartz** (drivers), **Jaspe** (graphics toolkit), **Ardoise** (file system), **Géode** (app directory), **Pyrite** (compiler), **Obsidienne** (password vault) and **Onyx** (shared cryptography), all gathered in the [silex-forge](https://github.com/silex-forge) organisation and presented on [silex-forge.github.io](https://silex-forge.github.io/). Ten stones, ten logos — one SVG file each, the same everywhere.
+Silex is split into projects named after stones, each with its own repository, test bench and changelog: **Basalte** (kernel), **Galet** (boot loader), **Quartz** (drivers), **Jaspe** (graphics toolkit), **Ardoise** (file system), **Géode** (app directory), **Pyrite** (compiler), **Obsidienne** (password vault), **Onyx** (shared cryptography), **Tourmaline** (network) and **Grès** (shared building blocks), all gathered in the [silex-forge](https://github.com/silex-forge) organisation and presented on [silex-forge.github.io](https://silex-forge.github.io/). Twelve stones in all, each with its own test bench and changelog.
 
-[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its ten stones: Silex 0.42.0 assembles Basalte (kernel), Galet (boot loader), Quartz (drivers), Jaspe (graphics toolkit), Ardoise (file system), Géode (app directory), Pyrite (compiler), Obsidienne (password vault) and Onyx (shared cryptography), each with its logo" width="100%">](https://silex-forge.github.io/)
+[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex and its twelve stones: Silex 0.42.0 assembles Basalte (kernel), Galet (boot loader), Quartz (drivers), Jaspe (graphics toolkit), Ardoise (file system), Géode (app directory), Pyrite (compiler), Obsidienne (password vault), Onyx (shared cryptography), Tourmaline (network) and Grès (shared building blocks)" width="100%">](https://silex-forge.github.io/)
 
 </td>
 </tr>
@@ -80,9 +80,9 @@ Silex is split into projects named after stones, each with its own repository, t
 <td colspan="2" valign="top">
 
 <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="28" height="28" align="absmiddle"> **[silex-forge.github.io](https://silex-forge.github.io/)** 🌐<br><sub>Project site</sub>
-The **official Silex website** (French and English): honest status separating real-hardware results from VM-only features, screenshots of the desktop and Galet 0.8.1, an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table, all ten stones, architecture diagram, roadmap and direct release links. **[Live site](https://silex-forge.github.io/)**
+The **official Silex website** (French and English): honest status separating real-hardware results from VM-only features, screenshots of the desktop and Galet 0.8.1, an honest **[Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)** comparison table, the stones, architecture diagram, roadmap and direct release links. **[Live site](https://silex-forge.github.io/)**
 
-[<img src="https://yrbane.github.io/shots/silex-site.webp" alt="silex-forge.github.io in dark theme — Silex 0.42.0 project overview, status and its ten stones" width="100%">](https://silex-forge.github.io/)
+[<img src="https://yrbane.github.io/shots/silex-site.webp" alt="silex-forge.github.io in dark theme — Silex 0.42.0 project overview, status and stones" width="100%">](https://silex-forge.github.io/)
 
 `html` `css` `static-site` `fr-en`
 
@@ -199,6 +199,30 @@ The **shared cryptography layer** of Silex. Onyx is the stone seals were carved 
 Latest release: [v0.17.0](https://github.com/silex-forge/onyx/releases/tag/v0.17.0)
 
 `rust` `cryptography` `no-c` `no_std` `not-yet-audited`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**[Tourmaline](https://github.com/silex-forge/tourmaline)** 📡<br><sub>Network</sub>
+The **network stack** of Silex: Ethernet and Wi-Fi interface manager, connection profiles, state machine, **WPA2-Personal**, IP layer (`smoltcp`: DHCPv4, DNS, TCP client) and **TLS 1.3** client (`tourmaline-tls`, `rustls` over `onyx-rustls`). All crates are `no_std` + `alloc` with zero `unsafe`; the `reseau` service lives in Silex and card drivers live in Quartz. In **0.8.0** (on the host, and under QEMU via `reseau` over `virtio-net` for DHCP, DNS and TCP; TLS is not yet wired into the shipped Silex 0.42.0 image): adds **certificate revocation via caller-supplied CRLs** (`RevocationLists`, `client_config_with_revocation`) with explicit missing-status policy (`Accept` or `Refuse`), bounded inputs and fatal TLS alerts on refusal; WPA2-Personal verifies the MIC on received bytes and retains the replay counter only after a verified MIC. Never run directly on real hardware booted into Silex.
+
+Latest release: [v0.8.0](https://github.com/silex-forge/tourmaline/releases/tag/v0.8.0)
+
+`rust` `network` `tls-1.3` `wpa2` `no_std`
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**[Grès](https://github.com/silex-forge/gres)** 🧱<br><sub>Building blocks</sub>
+The **shared building blocks** at the very bottom of Silex: one crate per topic, **zero third-party dependencies** and zero dependencies on any other Silex project, zero C, `no_std`, allocation-free by default and zero `unsafe` — every byte read (disk, wire, firmware) is treated as hostile. In **0.4.1** (on the host and bare `x86_64-unknown-none` target): provides `gres-crc32` (bitwise IEEE 802.3 CRC-32), `gres-gpt` (allocation-free GPT partition table reader, ~2.9 KiB of code) and `gres-secu` (safe hostile-data parsing), plus host-only — never shipped — `gres-essai` (deterministic hostile-data test helpers), the shared QEMU test bench `gres-banc`, and the shared quality gate and mutation runner (`outils/porte.py`, `outils/mutants.py`), with CI fixed so mutants run. Not yet run on real hardware.
+
+Latest release: [v0.4.1](https://github.com/silex-forge/gres/releases/tag/v0.4.1)
+
+`rust` `no_std` `gpt` `crc32` `miri`
 
 </td>
 </tr>
