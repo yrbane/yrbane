@@ -356,6 +356,20 @@ Generative 3D wireframe polyhedra floating in your browser with zero dependencie
 
 ## Web & Utilities
 
+### 🧩 Cubora
+
+Learn to solve the Rubik's Cube on a WebGL cube: a guided course, then 138 algorithms you can replay move by move.
+
+[<img src="https://yrbane.github.io/shots/cubora.webp" alt="Cubora showing a 3D cube next to the PLL algorithm library with the T permutation loaded" width="100%">](https://yrbane.github.io/cubora/)
+
+- Ten-chapter beginner course ending with a guided solve of your own scramble.
+- Beginner, F2L, OLL, PLL and pattern algorithms, each one executed by the test suite.
+- Drag a sticker to turn a face; French, English, Spanish and German; no account, no tracking.
+
+[Website](https://yrbane.github.io/cubora/) · [Launch the app](https://yrbane.github.io/cubora/app/) · [Repository](https://github.com/yrbane/cubora) · [Release v1.1.0](https://github.com/yrbane/cubora/releases/tag/v1.1.0)
+
+---
+
 ### 📰 Veilleur
 
 A free, algorithm-free news aggregator combining RSS feeds and scraped web pages in one clean stream.
