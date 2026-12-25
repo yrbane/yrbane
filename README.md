@@ -30,23 +30,24 @@ A capability-based operating system written from scratch in Rust, UEFI-only, bui
 [<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex desktop showing the Réglages network panel on the left and Terminal on the right" width="100%">](https://silex-forge.github.io/)
 
 - Microkernel architecture isolating drivers, storage, networking, and desktop into confined services.
-- Encrypted persistent storage with client-bound private folders, recovery key, and instant lock.
-- Desktop suite with Fichiers, Notes, Réglages (14 categories), Moniteur, Matériel, and Terminal.
+- Encrypted storage with client-bound private folders, recovery key, key rotation, and instant lock.
+- Desktop suite with Fichiers, Notes, Réglages, Moniteur (with kernel memory), Matériel, and Terminal.
+- Interactive bash-compatible shell (Nacre) in Terminal, isolated per window and cleared on lock.
 - Networking stack with Ethernet, WPA2 Wi-Fi, silent closed-port filtering, and strict TLS 1.3.
 - Self-hosted Rust compiler toolchain (Pyrite) capable of building the Basalte kernel inside Silex.
 
-[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.48.3](https://github.com/silex-forge/silex/releases/tag/v0.48.3) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
+[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.49.0](https://github.com/silex-forge/silex/releases/tag/v0.49.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
 
 #### 🪨 The Silex stones
 
 | | Stone | Role | Version |
 | :---: | :--- | :--- | :--- |
-| <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="20" height="20"> | [Basalte](https://github.com/silex-forge/basalte) | Capability-based multi-core microkernel | [v0.35.0](https://github.com/silex-forge/basalte/releases/tag/v0.35.0) |
+| <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="20" height="20"> | [Basalte](https://github.com/silex-forge/basalte) | Capability-based multi-core microkernel | [v0.37.0](https://github.com/silex-forge/basalte/releases/tag/v0.37.0) |
 | <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="20" height="20"> | [Galet](https://github.com/silex-forge/galet) | Graphical UEFI Rust bootloader | [v0.11.1](https://github.com/silex-forge/galet/releases/tag/v0.11.1) |
 | <img src="https://yrbane.github.io/logos/quartz.svg" alt="" width="20" height="20"> | [Quartz](https://github.com/silex-forge/quartz) | Confined user-space hardware drivers | [v0.39.2](https://github.com/silex-forge/quartz/releases/tag/v0.39.2) |
 | <img src="https://yrbane.github.io/logos/jaspe.svg" alt="" width="20" height="20"> | [Jaspe](https://github.com/silex-forge/jaspe) | CPU graphics toolkit and desktop | [v0.75.0](https://github.com/silex-forge/jaspe/releases/tag/v0.75.0) |
 | <img src="https://yrbane.github.io/logos/opale.svg" alt="" width="20" height="20"> | [Opale](https://silex-forge.github.io/en/#opale) | GPU rendering and compositing scene | [In preparation](https://silex-forge.github.io/en/#opale) |
-| <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="20" height="20"> | [Ardoise](https://github.com/silex-forge/ardoise) | Encrypted copy-on-write file system | [v0.21.8](https://github.com/silex-forge/ardoise/releases/tag/v0.21.8) |
+| <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="20" height="20"> | [Ardoise](https://github.com/silex-forge/ardoise) | Encrypted copy-on-write file system | [v0.22.0](https://github.com/silex-forge/ardoise/releases/tag/v0.22.0) |
 | <img src="https://yrbane.github.io/logos/geode.svg" alt="" width="20" height="20"> | [Géode](https://github.com/silex-forge/geode) | Signed Merkle-tree app packages | [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.1) |
 | <img src="https://yrbane.github.io/logos/pyrite.svg" alt="" width="20" height="20"> | [Pyrite](https://github.com/silex-forge/pyrite) | Libc-free Rust compiler toolchain | [v0.20.1](https://github.com/silex-forge/pyrite/releases/tag/v0.20.1) |
 | <img src="https://yrbane.github.io/logos/obsidienne.svg" alt="" width="20" height="20"> | [Obsidienne](https://github.com/silex-forge/obsidienne) | Isolated system password vault | [v0.2.12](https://github.com/silex-forge/obsidienne/releases/tag/v0.2.12) |
@@ -64,7 +65,7 @@ A capability-based operating system written from scratch in Rust, UEFI-only, bui
 
 [<img src="https://yrbane.github.io/shots/silex-site.webp" alt="Official Silex website overview showing the thirteen stones" width="100%">](https://silex-forge.github.io/)
 
-[<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte microkernel overview card: capabilities, page-table reservation, metrics and logs" width="100%">](https://github.com/silex-forge/basalte)
+[<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte overview card: capabilities, IOMMU, per-page memory accounting, and kernel metrics" width="100%">](https://github.com/silex-forge/basalte)
 
 [<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet graphical boot menu displaying the Silex logo, screen mode, and key help" width="100%">](https://github.com/silex-forge/galet)
 
