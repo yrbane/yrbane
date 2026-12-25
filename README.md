@@ -366,7 +366,7 @@ Learn to solve the Rubik's Cube on a WebGL cube: a guided course, then 138 algor
 - Beginner, F2L, OLL, PLL and pattern algorithms, each one executed by the test suite.
 - Drag a sticker to turn a face; French, English, Spanish and German; no account, no tracking.
 
-[Website](https://yrbane.github.io/cubora/) · [Launch the app](https://yrbane.github.io/cubora/app/) · [Repository](https://github.com/yrbane/cubora) · [Release v1.1.0](https://github.com/yrbane/cubora/releases/tag/v1.1.0)
+[Website](https://yrbane.github.io/cubora/) · [Launch the app](https://yrbane.github.io/cubora/app/) · [Repository](https://github.com/yrbane/cubora) · [Release v1.2.0](https://github.com/yrbane/cubora/releases/tag/v1.2.0)
 
 ---
 
