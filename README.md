@@ -356,6 +356,20 @@ Generative 3D wireframe polyhedra floating in your browser with zero dependencie
 
 ## Web & Utilities
 
+### ♟️ Matora
+
+Learn to play chess on a WebGL board: a ten-chapter course, a built-in opponent, then 78 lines you can replay move by move.
+
+[<img src="https://yrbane.github.io/shots/matora.webp" alt="Matora showing a 3D chessboard on the smothered mate next to the checkmate library" width="100%">](https://yrbane.github.io/matora/)
+
+- Ten chapters from naming a square to basic endgames, with capture drills and puzzles you solve on the board.
+- Play against an opponent computed in your browser: three levels, take-backs and arrow hints.
+- Openings, traps, mates, tactics and endgames, every line replayed by the test suite; French, English, Spanish and German.
+
+[Website](https://yrbane.github.io/matora/) · [Launch the app](https://yrbane.github.io/matora/app/) · [Repository](https://github.com/yrbane/matora) · [Release v1.0.0](https://github.com/yrbane/matora/releases/tag/v1.0.0)
+
+---
+
 ### 🧩 Cubora
 
 Learn to solve the Rubik's Cube on a WebGL cube: a guided course, then 138 algorithms you can replay move by move.
