@@ -366,7 +366,7 @@ Learn to play chess on a WebGL board: a ten-chapter course, a built-in opponent,
 - Play against an opponent computed in your browser: three levels, take-backs and arrow hints.
 - Openings, traps, mates, tactics and endgames, every line replayed by the test suite; French, English, Spanish and German.
 
-[Website](https://yrbane.github.io/matora/) · [Launch the app](https://yrbane.github.io/matora/app/) · [Repository](https://github.com/yrbane/matora) · [Release v1.0.0](https://github.com/yrbane/matora/releases/tag/v1.0.0)
+[Website](https://yrbane.github.io/matora/) · [Launch the app](https://yrbane.github.io/matora/app/) · [Repository](https://github.com/yrbane/matora) · [Release v1.0.2](https://github.com/yrbane/matora/releases/tag/v1.0.2)
 
 ---
 
