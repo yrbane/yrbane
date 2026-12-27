@@ -31,21 +31,21 @@ A capability-based operating system written from scratch in Rust, UEFI-only, bui
 
 - Microkernel architecture isolating drivers, storage, networking, and desktop into confined services.
 - Encrypted storage with client-bound private folders, recovery key, key rotation, and instant lock.
-- Desktop suite with Fichiers, Notes, Réglages, Moniteur (with kernel memory), Matériel, and Terminal.
-- Interactive bash-compatible shell (Nacre) in Terminal, isolated per window and cleared on lock.
+- Desktop suite with Fichiers, Notes, Réglages, Moniteur, Matériel, Terminal, and optional GPU window shadows.
+- Scrollable, customizable Terminal running the Nacre shell, isolated per window and wiped on lock.
 - Networking stack with Ethernet, WPA2 Wi-Fi, silent closed-port filtering, and strict TLS 1.3.
 - Self-hosted Rust compiler toolchain (Pyrite) capable of building the Basalte kernel inside Silex.
 
-[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.49.0](https://github.com/silex-forge/silex/releases/tag/v0.49.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
+[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.51.0](https://github.com/silex-forge/silex/releases/tag/v0.51.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
 
 #### 🪨 The Silex stones
 
 | | Stone | Role | Version |
 | :---: | :--- | :--- | :--- |
-| <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="20" height="20"> | [Basalte](https://github.com/silex-forge/basalte) | Capability-based multi-core microkernel | [v0.37.0](https://github.com/silex-forge/basalte/releases/tag/v0.37.0) |
-| <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="20" height="20"> | [Galet](https://github.com/silex-forge/galet) | Graphical UEFI Rust bootloader | [v0.11.1](https://github.com/silex-forge/galet/releases/tag/v0.11.1) |
-| <img src="https://yrbane.github.io/logos/quartz.svg" alt="" width="20" height="20"> | [Quartz](https://github.com/silex-forge/quartz) | Confined user-space hardware drivers | [v0.39.2](https://github.com/silex-forge/quartz/releases/tag/v0.39.2) |
-| <img src="https://yrbane.github.io/logos/jaspe.svg" alt="" width="20" height="20"> | [Jaspe](https://github.com/silex-forge/jaspe) | CPU graphics toolkit and desktop | [v0.75.0](https://github.com/silex-forge/jaspe/releases/tag/v0.75.0) |
+| <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="20" height="20"> | [Basalte](https://github.com/silex-forge/basalte) | Capability-based multi-core microkernel | [v0.39.0](https://github.com/silex-forge/basalte/releases/tag/v0.39.0) |
+| <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="20" height="20"> | [Galet](https://github.com/silex-forge/galet) | Graphical UEFI Rust bootloader | [v0.11.2](https://github.com/silex-forge/galet/releases/tag/v0.11.2) |
+| <img src="https://yrbane.github.io/logos/quartz.svg" alt="" width="20" height="20"> | [Quartz](https://github.com/silex-forge/quartz) | Confined user-space hardware drivers | [v0.41.1](https://github.com/silex-forge/quartz/releases/tag/v0.41.1) |
+| <img src="https://yrbane.github.io/logos/jaspe.svg" alt="" width="20" height="20"> | [Jaspe](https://github.com/silex-forge/jaspe) | CPU graphics toolkit and desktop | [v0.85.0](https://github.com/silex-forge/jaspe/releases/tag/v0.85.0) |
 | <img src="https://yrbane.github.io/logos/opale.svg" alt="" width="20" height="20"> | [Opale](https://silex-forge.github.io/en/#opale) | GPU rendering and compositing scene | [In preparation](https://silex-forge.github.io/en/#opale) |
 | <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="20" height="20"> | [Ardoise](https://github.com/silex-forge/ardoise) | Encrypted copy-on-write file system | [v0.22.0](https://github.com/silex-forge/ardoise/releases/tag/v0.22.0) |
 | <img src="https://yrbane.github.io/logos/geode.svg" alt="" width="20" height="20"> | [Géode](https://github.com/silex-forge/geode) | Signed Merkle-tree app packages | [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.1) |
@@ -364,7 +364,7 @@ Learn to play chess on a WebGL board: a ten-chapter course, a built-in opponent,
 
 - Ten chapters from naming a square to basic endgames, with capture drills and puzzles you solve on the board.
 - Play against an opponent computed in your browser: three levels, take-backs and arrow hints.
-- Openings, traps, mates, tactics and endgames, every line replayed by the test suite; French, English, Spanish and German.
+- Library of 78 openings, traps, mates, tactics, and endgames in French, English, Spanish, and German.
 
 [Website](https://yrbane.github.io/matora/) · [Launch the app](https://yrbane.github.io/matora/app/) · [Repository](https://github.com/yrbane/matora) · [Release v1.0.2](https://github.com/yrbane/matora/releases/tag/v1.0.2)
 
@@ -377,7 +377,7 @@ Learn to solve the Rubik's Cube on a WebGL cube: a guided course, then 138 algor
 [<img src="https://yrbane.github.io/shots/cubora.webp" alt="Cubora showing a 3D cube next to the PLL algorithm library with the T permutation loaded" width="100%">](https://yrbane.github.io/cubora/)
 
 - Ten-chapter beginner course ending with a guided solve of your own scramble.
-- Beginner, F2L, OLL, PLL and pattern algorithms, each one executed by the test suite.
+- Beginner, F2L, OLL, PLL, and pattern algorithms you can step through move by move on the 3D cube.
 - Drag a sticker to turn a face; French, English, Spanish and German; no account, no tracking.
 
 [Website](https://yrbane.github.io/cubora/) · [Launch the app](https://yrbane.github.io/cubora/app/) · [Repository](https://github.com/yrbane/cubora) · [Release v1.2.0](https://github.com/yrbane/cubora/releases/tag/v1.2.0)
