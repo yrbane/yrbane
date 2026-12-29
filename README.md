@@ -32,11 +32,11 @@ A capability-based operating system written from scratch in Rust, UEFI-only, bui
 - Microkernel with on-demand timers isolating drivers, storage, networking, and desktop services.
 - Encrypted storage with private folders, recovery key, key rotation, and auto-hidden passphrases.
 - Desktop suite with Fichiers, Notes, Réglages, Moniteur, Matériel, Cancel-first dialogs, and optional GPU rendering.
-- Scrollable, customizable Terminal running the Nacre shell, isolated per window and wiped on lock.
+- Terminal with built-in Nacre file commands (`ls`, `cat`, `cp`, `mv`, `rm`, `mkdir`…), isolated and wiped on lock.
 - Networking stack with Ethernet, WPA2 Wi-Fi, silent closed-port filtering, and strict TLS 1.3.
 - Self-hosted Rust compiler toolchain (Pyrite) capable of building the Basalte kernel inside Silex.
 
-[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.62.0](https://github.com/silex-forge/silex/releases/tag/v0.62.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
+[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.63.0](https://github.com/silex-forge/silex/releases/tag/v0.63.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
 
 #### 🪨 The Silex stones
 
