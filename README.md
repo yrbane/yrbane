@@ -23,59 +23,6 @@ I build operating systems, terminals, audio toys, and tools that keep your machi
 
 ## Systems & Security
 
-### <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="24" height="24" align="absmiddle"> 🪨⚡ Silex
-
-A capability-based operating system written from scratch in Rust, UEFI-only, built from fourteen modular stones.
-
-[<img src="https://yrbane.github.io/shots/silex.webp" alt="Silex desktop showing the Réglages network panel on the left and Terminal on the right" width="100%">](https://silex-forge.github.io/)
-
-- Microkernel with on-demand timers isolating drivers, storage, networking, and desktop services.
-- Encrypted storage with private folders, recovery key, key rotation, and auto-hidden passphrases.
-- Desktop suite with Fichiers, Notes, Réglages, Moniteur, Matériel, Cancel-first dialogs, and optional GPU rendering.
-- Terminal with built-in Nacre file commands (`ls`, `cat`, `cp`, `mv`, `rm`, `mkdir`…), isolated and wiped on lock.
-- Networking stack with Ethernet, WPA2 Wi-Fi, silent closed-port filtering, and strict TLS 1.3.
-- Self-hosted Rust compiler toolchain (Pyrite) capable of building the Basalte kernel inside Silex.
-
-[Project site](https://silex-forge.github.io/) · [Organisation](https://github.com/silex-forge) · [Repository](https://github.com/silex-forge/silex) · [v0.63.0](https://github.com/silex-forge/silex/releases/tag/v0.63.0) · [Galet vs. GRUB](https://silex-forge.github.io/en/#galet-grub)
-
-#### 🪨 The Silex stones
-
-| | Stone | Role | Version |
-| :---: | :--- | :--- | :--- |
-| <img src="https://yrbane.github.io/logos/basalte.svg" alt="" width="20" height="20"> | [Basalte](https://github.com/silex-forge/basalte) | Capability-based multi-core microkernel | [v0.44.1](https://github.com/silex-forge/basalte/releases/tag/v0.44.1) |
-| <img src="https://yrbane.github.io/logos/galet.svg" alt="" width="20" height="20"> | [Galet](https://github.com/silex-forge/galet) | Graphical UEFI Rust bootloader | [v0.11.2](https://github.com/silex-forge/galet/releases/tag/v0.11.2) |
-| <img src="https://yrbane.github.io/logos/quartz.svg" alt="" width="20" height="20"> | [Quartz](https://github.com/silex-forge/quartz) | Confined user-space hardware drivers | [v0.51.1](https://github.com/silex-forge/quartz/releases/tag/v0.51.1) |
-| <img src="https://yrbane.github.io/logos/jaspe.svg" alt="" width="20" height="20"> | [Jaspe](https://github.com/silex-forge/jaspe) | CPU graphics toolkit and desktop | [v0.89.0](https://github.com/silex-forge/jaspe/releases/tag/v0.89.0) |
-| <img src="https://yrbane.github.io/logos/opale.svg" alt="" width="20" height="20"> | [Opale](https://silex-forge.github.io/en/#opale) | GPU rendering and compositing scene | [Integrated, optional](https://silex-forge.github.io/en/#opale) |
-| <img src="https://yrbane.github.io/logos/ardoise.svg" alt="" width="20" height="20"> | [Ardoise](https://github.com/silex-forge/ardoise) | Encrypted copy-on-write file system | [v0.22.0](https://github.com/silex-forge/ardoise/releases/tag/v0.22.0) |
-| <img src="https://yrbane.github.io/logos/geode.svg" alt="" width="20" height="20"> | [Géode](https://github.com/silex-forge/geode) | Signed Merkle-tree app packages | [v0.5.1](https://github.com/silex-forge/geode/releases/tag/v0.5.1) |
-| <img src="https://yrbane.github.io/logos/pyrite.svg" alt="" width="20" height="20"> | [Pyrite](https://github.com/silex-forge/pyrite) | Libc-free Rust compiler toolchain | [v0.20.1](https://github.com/silex-forge/pyrite/releases/tag/v0.20.1) |
-| <img src="https://yrbane.github.io/logos/obsidienne.svg" alt="" width="20" height="20"> | [Obsidienne](https://github.com/silex-forge/obsidienne) | Isolated system password vault | [v0.2.12](https://github.com/silex-forge/obsidienne/releases/tag/v0.2.12) |
-| <img src="https://yrbane.github.io/logos/onyx.svg" alt="" width="20" height="20"> | [Onyx](https://github.com/silex-forge/onyx) | Pure-Rust shared cryptography layer | [v0.18.0](https://github.com/silex-forge/onyx/releases/tag/v0.18.0) |
-| <img src="https://yrbane.github.io/logos/tourmaline.svg" alt="" width="20" height="20"> | [Tourmaline](https://github.com/silex-forge/tourmaline) | Network stack, firewall, TLS 1.3 | [v0.14.0](https://github.com/silex-forge/tourmaline/releases/tag/v0.14.0) |
-| <img src="https://yrbane.github.io/logos/gres.svg" alt="" width="20" height="20"> | [Grès](https://github.com/silex-forge/gres) | Shared zero-dependency building blocks | [v0.7.0](https://github.com/silex-forge/gres/releases/tag/v0.7.0) |
-| <img src="https://yrbane.github.io/logos/citrine.svg" alt="" width="20" height="20"> | [Citrine](https://github.com/silex-forge/citrine) | Sandboxed JavaScript engine (from Lumen) | [citrine-v0.1.3 · In preparation](https://github.com/silex-forge/citrine/releases/tag/citrine-v0.1.3) |
-| <img src="https://yrbane.github.io/logos/silex.svg" alt="" width="20" height="20"> | [silex-forge.github.io](https://silex-forge.github.io/) | Bilingual official project website | [Live site](https://silex-forge.github.io/) |
-
-<details>
-<summary>Screenshots of the stones & project site</summary>
-
-<br>
-
-[<img src="https://yrbane.github.io/shots/silex-pierres.webp" alt="Silex architecture overview showing the fourteen stones and their roles" width="100%">](https://silex-forge.github.io/)
-
-[<img src="https://yrbane.github.io/shots/silex-site.webp" alt="Official Silex website overview showing the fourteen stones" width="100%">](https://silex-forge.github.io/)
-
-[<img src="https://yrbane.github.io/shots/basalte.webp" alt="Basalte overview card: IOMMU confinement, guarded graphics memory derivation, and 10 µs on-demand timers" width="100%">](https://github.com/silex-forge/basalte)
-
-[<img src="https://yrbane.github.io/shots/galet.webp" alt="Galet graphical boot menu displaying the Silex logo, screen mode, and key help" width="100%">](https://github.com/silex-forge/galet)
-
-[<img src="https://yrbane.github.io/shots/jaspe.webp" alt="Jaspe rendering the Fichiers explorer and À propos window on the Silex desktop" width="100%">](https://github.com/silex-forge/jaspe)
-
-</details>
-
----
-
 ### 🐱🔐 Miaou
 
 Peer-to-peer, post-quantum instant messaging with zero central server.
@@ -519,7 +466,7 @@ Ancient symbols for modern web magic — a runic template engine written in Rust
 
 <sub>
 
-[Silex](https://silex-forge.github.io/) · [Miaou](https://github.com/yrbane/miaou) · [rustty](https://github.com/yrbane/rustty) · [ortho](https://github.com/yrbane/claude-ortho) · [micro-blog-static](https://nethttp.net) · [SysWall](https://github.com/yrbane/SysWall) · [youtubator](https://yrbane.github.io/youtubator/) · [Veilleur](https://news.nethttp.net) · [music-sorter](https://github.com/yrbane/music-sorter) · [debian13-admin](https://yrbane.github.io/debian13-admin/) · [geo3d](https://yrbane.github.io/geo3d/) · [All repos](https://github.com/yrbane?tab=repositories)
+[Miaou](https://github.com/yrbane/miaou) · [rustty](https://github.com/yrbane/rustty) · [ortho](https://github.com/yrbane/claude-ortho) · [micro-blog-static](https://nethttp.net) · [SysWall](https://github.com/yrbane/SysWall) · [youtubator](https://yrbane.github.io/youtubator/) · [Veilleur](https://news.nethttp.net) · [music-sorter](https://github.com/yrbane/music-sorter) · [debian13-admin](https://yrbane.github.io/debian13-admin/) · [geo3d](https://yrbane.github.io/geo3d/) · [All repos](https://github.com/yrbane?tab=repositories)
 
 </sub>
 
